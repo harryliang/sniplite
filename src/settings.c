@@ -732,6 +732,7 @@ static const Shortcut kShortcuts[] = {
     {0, S_SC_QUICK, NULL, 0, HK_QUICK},
     {0, S_SC_WINDOW, NULL, S_K_CLICK, 0},
     {0, S_SC_COPY, NULL, S_K_ENTER_DBL, 0},
+    {0, S_SC_HISTORY, L"< / >", 0, 0},
     {0, S_SC_SAVE, L"Ctrl+S", 0, 0},
     {0, S_SC_PIN, L"Ctrl+T", 0, 0},
     {0, S_SC_OCR, L"Ctrl+O", 0, 0},

@@ -3,6 +3,7 @@
 #pragma once
 #include "common.h"
 
+bool snap_active(void);  /* whether a choosing session is running */
 void snap_begin(void);    /* choosing begins, the overlay is on the screen: a session and its thread */
 void snap_end(void);      /* choosing is over: the session ends, nothing waits for its thread */
 void snap_update(void);   /* O.chain, O.level and O.hl for where the mouse is */

@@ -555,6 +555,7 @@ FUNC ov_cancel
         ENDPROLOG
         cmp byte ptr OV(OV_ACTIVE), 0
         je .Lca_ret
+        call history_cancel
         SNAP_END
         cmp byte ptr [rip + ocr_panel_on], 0
         je .Lca_nopanel
@@ -695,6 +696,7 @@ FUNC ov_begin
         xor eax, eax
         cmp byte ptr OV(OV_ACTIVE), 0
         jne .Lbg_ret
+        call history_cancel
         call now_ms
         movsd qword ptr [rsp + BG_T0], xmm0
         mov ecx, W_SM_XVIRTUALSCREEN
@@ -1089,7 +1091,10 @@ FUNC finish
         mov r8d, dword ptr [rsp + FI_OUT + IMG_W]
         mov r9d, r8d
         call clip_put_image
-        call ov_cancel                  /* the capture is over before its file is thought of */
+        test al, al
+        jz 1f
+        call history_capture            /* original pixels + annotations + undo, before the state is freed */
+1:      call ov_cancel                  /* the capture is over before its file is thought of */
         mov rcx, qword ptr [rsp + FI_OUT + IMG_PX]
         mov edx, dword ptr [rsp + FI_OUT + IMG_W]
         mov r8d, dword ptr [rsp + FI_OUT + IMG_H]
@@ -1251,6 +1256,7 @@ ENDF
 FUNC back_to_select
         ALLOC 40
         ENDPROLOG
+        call history_leave              /* discard the writable history screen and upload the live one */
         xor ecx, ecx
         call text_end
         call annos_reset

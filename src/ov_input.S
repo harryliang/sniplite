@@ -40,6 +40,8 @@
 #define W_VK_RIGHT 0x27
 #define W_VK_DOWN 0x28
 #define W_VK_DELETE 0x2E
+#define W_VK_OEM_COMMA 0xBC
+#define W_VK_OEM_PERIOD 0xBE
 #define W_CS_DBLCLKS 0x0008
 #define W_WS_POPUP 0x80000000
 #define W_WS_EX_TOPMOST 0x00000008
@@ -966,6 +968,7 @@ FUNC on_key
         ENDPROLOG
         mov ebx, ecx
         mov rsi, rdx
+        mov byte ptr [rip + history_char_pending], 0
         mov ecx, W_VK_CONTROL
         API GetKeyState
         xor edi, edi
@@ -1003,6 +1006,10 @@ FUNC on_key
         lea eax, [rbx - W_VK_LEFT]
         cmp eax, W_VK_DOWN - W_VK_LEFT
         jbe .Lky_arrow
+        cmp ebx, W_VK_OEM_COMMA          /* physical < key, even when an IME sends no WM_CHAR */
+        je .Lky_history_new
+        cmp ebx, W_VK_OEM_PERIOD         /* physical > key */
+        je .Lky_history_old
         test edi, edi                   /* the rest are Ctrl shortcuts, except C while choosing */
         jz .Lky_plain
         cmp ebx, K_C
@@ -1084,6 +1091,20 @@ FUNC on_key
         pop rsi
         pop rbx
         jmp ov_leave
+.Lky_history_new:
+        bt rsi, 30                      /* first press only */
+        jc .Lky_ret
+        mov ecx, 1
+        call history_browse
+        mov byte ptr [rip + history_char_pending], 1
+        jmp .Lky_refresh
+.Lky_history_old:
+        bt rsi, 30
+        jc .Lky_ret
+        mov ecx, -1
+        call history_browse
+        mov byte ptr [rip + history_char_pending], 1
+        jmp .Lky_refresh
 .Lky_save:
         mov ecx, ACT_SAVE
         jmp .Lky_finish
@@ -1172,6 +1193,18 @@ ENDF
 FUNC on_char
         ALLOC 40                        /* WCHAR at 32 */
         ENDPROLOG
+        cmp byte ptr [rip + history_char_pending], 0
+        je .Lch_keys
+        mov byte ptr [rip + history_char_pending], 0
+        jmp .Lch_ret
+.Lch_keys:
+        cmp byte ptr [rip + O + OV_TE_ON], 0
+        jne .Lch_text
+        cmp ecx, 0x3C                   /* <: newer history; works with the keyboard layout in use */
+        je .Lch_newer
+        cmp ecx, 0x3E                   /* >: older history */
+        je .Lch_older
+.Lch_text:
         cmp byte ptr [rip + O + OV_TE_ON], 0
         je .Lch_ret
         movzx ecx, cx
@@ -1208,6 +1241,14 @@ FUNC on_char
 .Lch_ret:
         add rsp, 40
         ret
+.Lch_newer:
+        mov ecx, 1
+        call history_browse
+        jmp .Lch_ret
+.Lch_older:
+        mov ecx, -1
+        call history_browse
+        jmp .Lch_ret
 ENDF
 
 /* ---- the window procedure --------------------------------------------------------------- */

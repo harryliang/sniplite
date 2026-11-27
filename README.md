@@ -53,6 +53,7 @@ There are two portable versions too, with nothing to install: `sniplite_<version
 | **F4** | Capture and read the text (with the text recognition module) |
 | **Shift+F4** | Capture and copy the text |
 | **Enter** | Copy the capture |
+| **< / >** | While capturing, browse copied history: `<` newer, `>` older; keep editing any item |
 | **Ctrl+S** | Save the capture |
 | **Ctrl+T** | Pin the capture to the screen |
 | **Middle click** | Pin the capture to the screen |
@@ -65,6 +66,10 @@ There are two portable versions too, with nothing to install: `sniplite_<version
 | **Double-click** | Close a pin |
 
 ## FAQ
+
+**Where is editable screenshot history?**
+
+Enter, Ctrl+C and the check button save an editable history item automatically. Press the capture shortcut, then `<` for a newer item or `>` for an older one. The picture returns at its original screen position, with its arrows, text and other annotations still editable. Records are kept in `%LOCALAPPDATA%\sniplite\history`; the latest 50 items are retained, up to 512 MB. Delete that folder to clear the history.
 
 **How big is it?**
 

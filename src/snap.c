@@ -389,6 +389,11 @@ static HWND window_at(POINT point, RECT *bounds)
     return NULL;
 }
 
+bool snap_active(void)
+{
+    return snap_session != NULL;
+}
+
 void snap_end(void)
 {
     Session *s = snap_session;

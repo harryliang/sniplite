@@ -716,6 +716,19 @@ X(SC_WINDOW,
   "选中整个窗口", "選取整個視窗", "Select a whole window", "ウィンドウ全体を選択", "창 전체 선택",
   "Sélectionner une fenêtre", "Ganzes Fenster wählen", "Seleccionar una ventana")
 X(SC_COPY, "复制", "複製", "Copy", "コピー", "복사", "Copier", "Kopieren", "Copiar")
+X(SC_HISTORY, "浏览历史截图", "瀏覽歷史截圖", "Browse screenshot history", "履歴を閲覧", "기록 탐색",
+  "Parcourir l’historique", "Screenshot-Verlauf", "Ver el historial")
+X(HISTORY_LABEL, "历史 %d/%d · < 较新 / > 较早", "歷史 %d/%d · < 較新 / > 較早", "History %d/%d · < newer / > older",
+  "履歴 %d/%d · < 新しい / > 古い", "기록 %d/%d · < 최신 / > 이전", "Historique %d/%d · < récent / > ancien",
+  "Verlauf %d/%d · < neuer / > älter", "Historial %d/%d · < reciente / > anterior")
+X(HISTORY_EMPTY, "没有可浏览的历史截图", "沒有可瀏覽的歷史截圖", "No screenshot history yet", "履歴はまだありません",
+  "기록이 없습니다", "Aucun historique pour le moment", "Noch kein Screenshot-Verlauf", "Aún no hay historial")
+X(HISTORY_BAD, "无法读取这张历史截图", "無法讀取這張歷史截圖", "Could not read this history item", "この履歴を読めませんでした",
+  "기록을 읽을 수 없습니다", "Impossible de lire cet élément", "Dieser Eintrag konnte nicht gelesen werden",
+  "No se pudo leer este elemento")
+X(HISTORY_SAVE_FAILED, "历史截图保存失败", "歷史截圖儲存失敗", "Could not save screenshot history", "履歴を保存できませんでした",
+  "기록을 저장할 수 없습니다", "Impossible d’enregistrer l’historique", "Screenshot-Verlauf konnte nicht gespeichert werden",
+  "No se pudo guardar el historial")
 X(SC_SAVE, "保存", "儲存", "Save", "保存", "저장", "Enregistrer", "Speichern", "Guardar")
 X(SC_PIN, "贴到屏幕", "貼到螢幕", "Pin to the screen", "画面にピン留め", "화면에 고정", "Épingler à l'écran",
   "Anheften", "Fijar en pantalla")
